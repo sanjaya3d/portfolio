@@ -255,6 +255,50 @@
       </div>
     </section>
 
+    <!-- ============ PROCESS (plain HTML: edit the text right here; the wording is a draft) ============ -->
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="section__inner">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal">Process</p>
+            <h2 class="section__title reveal" id="process-title" style="--i:1">From your brief to the final frame.</h2>
+          </div>
+        </div>
+        <p class="section__lede reveal" style="--i:2">
+          Four clear steps. You see the work as it grows, and nothing is final until you are happy with it.
+        </p>
+
+        <!-- EDIT: change the words in each step. To add or remove a step, copy or delete a whole <li>, then update the "Step 0n" numbers and the --i values. -->
+        <ol class="process__steps" role="list">
+          <li class="step reveal" style="--i:0">
+            <span class="step__node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/></svg></span>
+            <p class="step__label">Step 01</p>
+            <h3 class="step__title">Brief</h3>
+            <p class="step__text">Tell me about the product, what the video is for and where it will be shown. Send any references, drawings or CAD files you have.</p>
+          </li>
+          <li class="step reveal" style="--i:1">
+            <span class="step__node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><path d="M3 3h3v3H3zM18 3h3v3h-3zM3 18h3v3H3zM18 18h3v3h-3z"/></svg></span>
+            <p class="step__label">Step 02</p>
+            <h3 class="step__title">Model</h3>
+            <p class="step__text">I build the product in 3D, or my CAD modelers do, and match the materials, colours and finish to the real thing.</p>
+          </li>
+          <li class="step reveal" style="--i:2">
+            <span class="step__node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>
+            <p class="step__label">Step 03</p>
+            <h3 class="step__title">Animate and render</h3>
+            <p class="step__text">I set up the camera, lighting and motion, then send you a preview to review before the final render.</p>
+          </li>
+          <li class="step reveal" style="--i:3">
+            <span class="step__node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>
+            <p class="step__label">Step 04</p>
+            <h3 class="step__title">Revise and deliver</h3>
+            <p class="step__text">I work through your feedback, then send the final video in the format and size you need.</p>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
     <!-- ============ REVIEWS (filled by js/reviews.js from js/reviews-data.js) ============ -->
     <!-- ============ TEAM (plain HTML: edit the text right here; roles and wording are drafts) ============ -->
     <section class="section team" id="team" aria-labelledby="team-title">
@@ -367,9 +411,12 @@
           <div class="addon__side">
             <dl class="addon__stats">
               <div class="addon__stat">
-                <dt>Downloads</dt>
-                <!-- EDIT: update the number in both places (data-count and the text) -->
-                <dd><span data-count="3000" data-group>3,000</span></dd>
+                <dt>Downloads <span class="addon__asof" id="matbaker-asof" hidden></span></dt>
+                <!-- LIVE COUNT: js/matbaker-live.js replaces this number with the one copied from your Blender Extensions
+                     page by the scheduled GitHub job (see README, "Live Mat-Baker downloads"). The number typed here is what
+                     shows until then, or if the live file cannot be reached. If you ever type a higher one, update data-count and the text.
+                     data-live-src: if your repository is not called sanjaya3d.github.io, change it in this address. -->
+                <dd><span id="matbaker-downloads" data-count="2391" data-group data-live-src="https://raw.githubusercontent.com/sanjaya3d/sanjaya3d.github.io/data/matbaker.json">2,391</span></dd>
               </div>
               <div class="addon__stat">
                 <dt>License</dt>
@@ -526,6 +573,7 @@
   </dialog>
 
   <script src="js/main.js"></script>
+  <script src="js/matbaker-live.js" defer></script>
   <!-- Part 2: Three.js (pinned) + the 3D hero. If the CDN is unreachable the hero simply stays static. -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer crossorigin="anonymous"></script>
   <script src="js/hero3d.js" defer></script>

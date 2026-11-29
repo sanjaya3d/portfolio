@@ -96,15 +96,16 @@
   const counters = document.querySelectorAll("[data-count]");
   if (!reduceMotion && "IntersectionObserver" in window) {
     const countUp = (el) => {
-      const end = Number(el.dataset.count);
       const duration = 1400;
       const start = performance.now();
       const group = el.hasAttribute("data-group"); // data-group: show 2,391 instead of 2391
       const show = (v) => (group ? v.toLocaleString("en-US") : String(v));
       const tick = (now) => {
+        const end = Number(el.dataset.count);   // read every frame: the live Mat-Baker number can arrive while counting
         const p = Math.min((now - start) / duration, 1);
         el.textContent = show(Math.round(end * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(tick);
+        else el.dataset.counted = "1";          // finished: later changes are written straight to the text
       };
       requestAnimationFrame(tick);
     };
@@ -146,6 +147,26 @@
     list.forEach((el) => (revealObserver ? revealObserver.observe(el) : el.classList.add("is-in")));
   };
   window.revealOnScroll(document.querySelectorAll(".reveal"));
+
+  /* ---------- Process timeline: each step switches on (node fills, line draws) as it scrolls in ---------- */
+  const steps = Array.from(document.querySelectorAll(".process .step"));
+  if (steps.length) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      steps.forEach((el) => el.classList.add("is-on"));
+    } else {
+      const stepObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-on");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.5, rootMargin: "0px 0px -8% 0px" }
+      );
+      steps.forEach((el) => stepObserver.observe(el));
+    }
+  }
 
   /* ---------- Tools ticker: clone the list so the loop has no gap ---------- */
   const track = $(".ticker__track");
